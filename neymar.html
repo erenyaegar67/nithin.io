@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PassportEase — Online Passport Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --navy:   #0a1628;
+      --deep:   #2251a3;
+      --teal:   #0e7c7b;
+      --gold:   #c8a951;
+      --light:  #e8f0f9;
+      --white:  #ffffff;
+      --muted:  #8898b0;
+      --border: rgba(200,169,81,0.25);
+    }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+ 
+    /* ─── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 4rem;
+      background: rgba(10,22,40,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+ 
+    .nav-logo {
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .nav-logo .emblem {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--gold), #a87c20);
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 1.2rem;
+    }
+    .nav-logo span {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      letter-spacing: .03em;
+    }
+    .nav-logo span em { color: var(--gold); font-style: normal; }
+ 
+    nav ul {
+      list-style: none;
+      display: flex; gap: 2.2rem;
+    }
+    nav ul a {
+      color: var(--light);
+      text-decoration: none;
+      font-size: .875rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      transition: color .2s;
+    }
+    nav ul a:hover { color: var(--gold); }
+ 
+    .nav-cta {
+      background: var(--teal);
+      color: var(--white) !important;
+      padding: .5rem 1.2rem;
+      border-radius: 4px;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: #0a6362 !important; color: var(--white) !important; }
+ 
+    /* ─── HERO ────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 7rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    /* Background pattern */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(14,124,123,.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(200,169,81,.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(200,169,81,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,169,81,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+ 
+    .hero-content { position: relative; max-width: 620px; }
+ 
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(200,169,81,.12);
+      border: 1px solid var(--border);
+      padding: .35rem .9rem;
+      border-radius: 20px;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.6rem;
+      animation: fadeUp .7s ease both;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+ 
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%      { opacity:.4; transform:scale(1.4); }
+    }
+ 
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      line-height: 1.13;
+      letter-spacing: -.01em;
+      margin-bottom: 1.4rem;
+      animation: fadeUp .8s .1s ease both;
+    }
+    h1 .accent { color: var(--gold); display: block; }
+ 
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 2.4rem;
+      animation: fadeUp .8s .2s ease both;
+    }
+ 
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp .8s .3s ease both;
+    }
+ 
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .85rem 1.8rem;
+      border-radius: 5px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+ 
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), #0a6362);
+      color: var(--white);
+      box-shadow: 0 8px 28px rgba(14,124,123,.35);
+    }
+    .btn-primary:hover { box-shadow: 0 12px 36px rgba(14,124,123,.5); }
+ 
+    .btn-outline {
+      background: transparent;
+      color: var(--light);
+      border: 1px solid rgba(232,240,249,.25);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+ 
+    /* Passport card floating */
+    .hero-visual {
+      position: absolute; right: 5%; top: 50%;
+      transform: translateY(-50%);
+      animation: float 5s ease-in-out infinite, fadeUp .9s .3s ease both;
+    }
+    .passport-card {
+      width: 300px;
+      background: linear-gradient(135deg, #1a3a5c, #0e2440);
+      border-radius: 14px;
+      padding: 1.8rem;
+      border: 1px solid rgba(200,169,81,.3);
+      box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.04);
+      position: relative;
+      overflow: hidden;
+    }
+    .passport-card::before {
+      content: '';
+      position: absolute; top: -40px; right: -40px;
+      width: 150px; height: 150px;
+      background: radial-gradient(circle, rgba(200,169,81,.12), transparent 70%);
+      border-radius: 50%;
+    }
+    .passport-card .pc-label {
+      font-size: .62rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .4rem;
+    }
+    .passport-card .pc-country {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      letter-spacing: .06em;
+      margin-bottom: 1.5rem;
+    }
+    .passport-card .pc-photo {
+      width: 68px; height: 80px;
+      background: rgba(255,255,255,.07);
+      border-radius: 6px;
+      border: 1px solid rgba(200,169,81,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+    }
+    .passport-card .pc-field { margin-bottom: .7rem; }
+    .passport-card .pc-field-label {
+      font-size: .62rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .15rem;
+    }
+    .passport-card .pc-field-val {
+      font-size: .82rem;
+      font-weight: 500;
+      color: var(--light);
+    }
+    .passport-card .pc-mrz {
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(200,169,81,.15);
+      font-family: 'Courier New', monospace;
+      font-size: .55rem;
+      color: rgba(200,169,81,.6);
+      letter-spacing: .15em;
+      line-height: 1.6;
+    }
+    .passport-card .pc-chip {
+      position: absolute; right: 1.8rem; top: 1.8rem;
+      width: 32px; height: 26px;
+      background: linear-gradient(135deg, #c8a951, #a07020);
+      border-radius: 4px;
+      opacity: .8;
+    }
+ 
+    @keyframes float {
+      0%,100% { transform: translateY(-50%) translateY(0); }
+      50%      { transform: translateY(-50%) translateY(-18px); }
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(24px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+ 
+    /* ─── STATS ───────────────────────────────────────── */
+    .stats {
+      display: flex; justify-content: center; gap: 0;
+      background: rgba(255,255,255,.03);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat-item {
+      flex: 1; max-width: 220px;
+      padding: 2rem 2.5rem;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: var(--gold);
+      display: block;
+      margin-bottom: .2rem;
+    }
+    .stat-label { font-size: .78rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+ 
+    /* ─── SERVICES ────────────────────────────────────── */
+    section { padding: 5rem 4rem; }
+ 
+    .section-eyebrow {
+      font-size: .72rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .9rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: .95rem;
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+ 
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.4rem;
+    }
+    .service-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 10px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s, border-color .25s, box-shadow .25s;
+      cursor: default;
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(200,169,81,.3);
+      box-shadow: 0 20px 50px rgba(0,0,0,.3);
+    }
+    .service-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--teal), transparent);
+      transform: scaleX(0);
+      transition: transform .3s;
+    }
+    .service-card:hover::after { transform: scaleX(1); }
+ 
+    .sc-icon {
+      width: 52px; height: 52px;
+      background: rgba(14,124,123,.15);
+      border: 1px solid rgba(14,124,123,.3);
+      border-radius: 10px;
+      display: grid; place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+    .sc-title { font-size: 1.05rem; font-weight: 600; margin-bottom: .6rem; }
+    .sc-desc { font-size: .85rem; color: var(--muted); line-height: 1.65; }
+    .sc-badge {
+      position: absolute; top: 1.2rem; right: 1.2rem;
+      background: rgba(14,124,123,.2);
+      color: #4fc3c3;
+      font-size: .65rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .25rem .65rem;
+      border-radius: 20px;
+      border: 1px solid rgba(14,124,123,.3);
+    }
+ 
+    /* ─── PROCESS ─────────────────────────────────────── */
+    .process { background: rgba(255,255,255,.015); }
+ 
+    .steps-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0;
+      position: relative;
+    }
+    .steps-container::before {
+      content: '';
+      position: absolute;
+      top: 36px; left: 10%; right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), var(--border), transparent);
+    }
+ 
+    .step {
+      text-align: center;
+      padding: 1.5rem;
+      position: relative;
+    }
+    .step-num {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, var(--deep), var(--navy));
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .step-num span {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+    }
+    .step-icon { font-size: 1.6rem; display: block; margin-bottom: .7rem; }
+    .step-title { font-size: .92rem; font-weight: 600; margin-bottom: .4rem; }
+    .step-desc { font-size: .78rem; color: var(--muted); line-height: 1.6; }
+ 
+    /* ─── APPLICATION FORM ────────────────────────────── */
+    .form-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+ 
+    @media(max-width: 860px) {
+      .form-section { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      nav { padding: 1rem 1.5rem; }
+      nav ul { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .hero { padding: 7rem 1.5rem 4rem; }
+      .stats { flex-wrap: wrap; }
+      .steps-container::before { display: none; }
+    }
+ 
+    .form-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.5rem;
+    }
+    .form-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 1.8rem;
+    }
+ 
+    .form-group { margin-bottom: 1.3rem; }
+    .form-group label {
+      display: block;
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .5rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      color: var(--white);
+      padding: .75rem 1rem;
+      border-radius: 6px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(14,124,123,.15);
+    }
+    .form-group select option { background: var(--deep); }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+ 
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+ 
+    .form-submit {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--teal), #0a6362);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: .5rem;
+      letter-spacing: .04em;
+      transition: box-shadow .2s, transform .15s;
+    }
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(14,124,123,.4);
+    }
+ 
+    .form-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .info-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.2rem;
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 8px;
+      transition: border-color .2s;
+    }
+    .info-item:hover { border-color: rgba(200,169,81,.2); }
+    .info-icon {
+      font-size: 1.4rem; flex-shrink: 0;
+      margin-top: .1rem;
+    }
+    .info-text strong { display: block; font-size: .9rem; margin-bottom: .25rem; }
+    .info-text span { font-size: .8rem; color: var(--muted); line-height: 1.6; }
+ 
+    /* ─── STATUS TRACKER ──────────────────────────────── */
+    .tracker-banner {
+      background: linear-gradient(135deg, var(--deep), #0d1f3c);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+      max-width: 900px; margin: 0 auto;
+    }
+    .tracker-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      margin-bottom: .4rem;
+    }
+    .tracker-text p { font-size: .85rem; color: var(--muted); }
+    .tracker-input-row {
+      display: flex; gap: .8rem; align-items: center;
+    }
+    .tracker-input-row input {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--white);
+      padding: .75rem 1.1rem;
+      border-radius: 6px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      outline: none;
+      width: 200px;
+      transition: border-color .2s;
+    }
+    .tracker-input-row input:focus { border-color: var(--teal); }
+    .tracker-input-row input::placeholder { color: var(--muted); }
+    .tracker-input-row button {
+      padding: .75rem 1.5rem;
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      border-radius: 6px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: .85rem;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .tracker-input-row button:hover { background: #b8952e; }
+ 
+    /* ─── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: rgba(0,0,0,.25);
+      border-top: 1px solid var(--border);
+      padding: 3rem 4rem 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 2.5rem;
+    }
+    @media(max-width:700px){
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      footer { padding: 2rem 1.5rem; }
+    }
+    .footer-brand p { font-size: .83rem; color: var(--muted); line-height: 1.7; margin-top: .8rem; }
+    .footer-col h4 {
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: .5rem; }
+    .footer-col ul a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .82rem;
+      transition: color .2s;
+    }
+    .footer-col ul a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding-top: 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      font-size: .75rem; color: var(--muted);
+    }
+    .footer-bottom a { color: var(--muted); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--gold); }
+  </style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav>
+    <div style="
+background:#0a1628;
+color:var(--light);
+padding: 12px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:20px;
+">
+
+<img
+src="https://img.freeflagicons.com/thumb/round_icon/india/india_640.png"
+width="70">
+
+<div>
+<h8>Passport Automation System</h8>
+<p>Ministry of External Affairs, Government of India</p>
+</div>
+
+
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#apply">Apply</a></li>
+    <li><a href="#track">Track</a></li>
+    <li><a href="messi.html" class="nav-cta">Apply Now</a></li>
+  </ul>
+</nav>
+ 
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> Official Passport Portal</div>
+    <h1>Your Passport,<span class="accent">Simplified.</span></h1>
+    <p class="hero-sub">Apply, renew, and track your passport entirely online. Fast processing, secure document handling, and real-time status updates — all in one place.</p>
+    <div class="hero-actions">
+      <a href="messi.html" class="btn btn-primary">🛂 Start Application</a>
+      <a href="#track" class="btn btn-outline">📍 Track Status</a>
+    </div>
+  </div>
+ 
+  <div class="hero-visual">
+    <div class="passport-card">
+      <div class="pc-chip"></div>
+      <div class="pc-label">Republic of India</div>
+      <div class="pc-country">PASSPORT</div>
+      <div class="pc-photo">👤</div>
+      <div class="pc-field">
+        <div class="pc-field-label">Surname</div>
+        <div class="pc-field-val">SHARMA</div>
+      </div>
+      <div class="pc-field">
+        <div class="pc-field-label">Given Names</div>
+        <div class="pc-field-val">RAHUL KUMAR</div>
+      </div>
+      <div class="pc-field">
+        <div class="pc-field-label">Nationality</div>
+        <div class="pc-field-val">INDIAN</div>
+      </div>
+      <div class="pc-mrz">
+        P&lt;INDSHARMA&lt;&lt;RAHUL&lt;KUMAR&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+        A1234567&lt;8IND8001011M2601011&lt;&lt;&lt;&lt;6
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <span class="stat-num">2.4M+</span>
+    <span class="stat-label">Passports Issued</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">7 Days</span>
+    <span class="stat-label">Avg. Processing Time</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">99.2%</span>
+    <span class="stat-label">Approval Rate</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">180+</span>
+    <span class="stat-label">Countries Accessible</span>
+  </div>
+</div>
+ 
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-eyebrow">What We Offer</div>
+  <h2 class="section-title">Complete Passport Services</h2>
+  <p class="section-sub">From first-time applications to emergency renewals, every passport need handled with precision and speed.</p>
+ 
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="sc-badge">Most Popular</span>
+      <div class="sc-icon">📋</div>
+      <div class="sc-title">Fresh Application</div>
+      <div class="sc-desc">Applying for a passport for the very first time? Complete your application online with guided step-by-step assistance.</div>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">Passport Renewal</div>
+      <div class="sc-desc">Renew your expiring or expired passport quickly. Most renewals are processed without an in-person visit.</div>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon">⚡</div>
+      <div class="sc-title">Tatkal / Urgent</div>
+      <div class="sc-desc">Need your passport fast? Our urgent processing service delivers in 1–3 business days for qualifying applications.</div>
+    </div>
+    <div class="service-card">
+      <span class="sc-badge">New</span>
+      <div class="sc-icon">👶</div>
+      <div class="sc-title">Minor Passport</div>
+      <div class="sc-desc">Passports for children under 18, with streamlined parent/guardian consent verification.</div>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon">📝</div>
+      <div class="sc-title">Name / Address Change</div>
+      <div class="sc-desc">Update your personal details after marriage, legal name change, or relocation. Simple online process.</div>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon">📄</div>
+      <div class="sc-title">Duplicate Passport</div>
+      <div class="sc-desc">Lost or damaged passport? Apply for a duplicate with police report and supporting documentation.</div>
+    </div>
+  </div>
+</section>
+ 
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div style="text-align:center; max-width:600px; margin: 0 auto 3rem;">
+    <div class="section-eyebrow">How It Works</div>
+    <h2 class="section-title">Four Steps to Your Passport</h2>
+    <p class="section-sub" style="margin: 0 auto;">A streamlined process designed to get your passport in your hands as quickly as possible.</p>
+  </div>
+ 
+  <div class="steps-container">
+    <div class="step">
+      <div class="step-num"><span>1</span></div>
+      <span class="step-icon">📝</span>
+      <div class="step-title">Fill Online Form</div>
+      <div class="step-desc">Complete the digital application form with your personal and travel details.</div>
+    </div>
+    <div class="step">
+      <div class="step-num"><span>2</span></div>
+      <span class="step-icon">📎</span>
+      <div class="step-title">Upload Documents</div>
+      <div class="step-desc">Securely upload proof of identity, address, and photographs.</div>
+    </div>
+    <div class="step">
+      <div class="step-num"><span>3</span></div>
+      <span class="step-icon">💳</span>
+      <div class="step-title">Pay Fee & Book Slot</div>
+      <div class="step-desc">Pay the application fee online and optionally book a Passport Seva appointment.</div>
+    </div>
+    <div class="step">
+      <div class="step-num"><span>4</span></div>
+      <span class="step-icon">🚚</span>
+      <div class="step-title">Receive Passport</div>
+      <div class="step-desc">Your passport is dispatched via speed post once approved. Track in real-time.</div>
+    </div>
+  </div>
+</section>
+ 
+<!-- APPLICATION FORM -->
+<section id="apply">
+  <div class="section-eyebrow">Apply Online</div>
+  <h2 class="section-title">Start Your Application</h2>
+  <p class="section-sub">Fill in the details below. All data is encrypted and handled securely.</p>
+ 
+  <div class="form-section">
+    <div class="form-card">
+      <h3>Personal Details</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Rahul" />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Sharma" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <input type="date" />
+        </div>
+        <div class="form-group">
+          <label>Gender</label>
+          <select>
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Aadhaar / National ID Number</label>
+        <input type="text" placeholder="XXXX XXXX XXXX" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="rahul@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Mobile Number</label>
+        <input type="tel" placeholder="+91 98765 43210" />
+      </div>
+      <div class="form-group">
+        <label>Application Type</label>
+        <select>
+          <option value="">Select application type</option>
+          <option>Fresh Application</option>
+          <option>Renewal</option>
+          <option>Tatkal / Urgent</option>
+          <option>Minor Passport</option>
+          <option>Name / Address Change</option>
+          <option>Duplicate Passport</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Permanent Address</label>
+        <textarea placeholder="Enter your full permanent address..."></textarea>
+      </div>
+      <button class="form-submit">Submit Application →</button>
+    </div>
+ 
+    <div class="form-info">
+      <div class="info-item">
+        <div class="info-icon">🪪</div>
+        <div class="info-text">
+          <strong>Documents Required</strong>
+          <span>Proof of identity (Aadhaar/PAN), proof of address, recent passport-size photograph, birth certificate, and existing passport (for renewal).</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🔒</div>
+        <div class="info-text">
+          <strong>Your Data is Secure</strong>
+          <span>We use 256-bit SSL encryption and comply with government data protection guidelines. Your documents are never shared with third parties.</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">💰</div>
+        <div class="info-text">
+          <strong>Application Fees</strong>
+          <span>Normal (36 pages): ₹1,500 | Tatkal (36 pages): ₹3,500 | Booklet (60 pages): ₹2,000 | Minor (below 18): ₹1,000</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div class="info-text">
+          <strong>Need Help?</strong>
+          <span>Call 1800-258-1800 (Toll Free) · Mon–Sat, 8AM–10PM IST · Or chat with our AI assistant 24/7.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- TRACK -->
+<section id="track" style="background: rgba(255,255,255,.015); padding: 4rem;">
+  <div class="section-eyebrow" style="text-align:center">Track Your Application</div>
+  <h2 class="section-title" style="text-align:center; margin-bottom:.6rem;">Where's Your Passport?</h2>
+  <p class="section-sub" style="text-align:center; margin: 0 auto 2.5rem;">Enter your application reference number to get a real-time status update.</p>
+ 
+  <div class="tracker-banner">
+    <div class="tracker-text">
+      <h3>Application Status Check</h3>
+      <p>Last updated results within seconds of official system changes.</p>
+    </div>
+    <div class="tracker-input-row">
+      <input type="text" placeholder="e.g. AP2401234567" />
+      <button>Track →</button>
+    </div>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <div class="emblem"></div>
+        <span style="font-family:'Playfair Display',serif;font-size:1.2rem;">Passport<em style="color:var(--gold);font-style:normal">Ease</em></span>
+      </div>
+      <p>A digital-first passport service portal. Authorized by the Ministry of External Affairs, Government of India.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Fresh Application</a></li>
+        <li><a href="#">Renewal</a></li>
+        <li><a href="#">Tatkal Processing</a></li>
+        <li><a href="#">Minor Passport</a></li>
+        <li><a href="#">Duplicate</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Fee Structure</a></li>
+        <li><a href="#">Document Checklist</a></li>
+        <li><a href="#">Appointment Booking</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">RTI</a></li>
+        <li><a href="#">Accessibility</a></li>
+        <li><a href="#">Disclaimer</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 PassportEase. Government of India. All rights reserved.</span>
+    <span>
+      <a href="#">Sitemap</a> &nbsp;·&nbsp;
+      <a href="#">Grievance Redressal</a> &nbsp;·&nbsp;
+      <a href="#">Feedback</a>
+    </span>
+  </div>
+</footer>
+ 
+</body>
+</html>
